@@ -139,4 +139,8 @@ build/libs/Cumuline-TestPlugin-1.0-SNAPSHOT.jar
 
 ## 许可证和上游依赖
 
-Cumuline 遵循 `LICENSE` 中的许可证。Cloudburst Protocol 是 Apache-2.0 许可证的上游项目，用作内部数据包模型和序列化器。Floodgate 仍然是外部运行时依赖。
+Cumuline 采用 [GNU 宽通用公共许可证第 3 版](https://www.gnu.org/licenses/lgpl-3.0.html)（LGPL-3.0）。完整许可证全文见 [`LICENSE`](LICENSE)。
+
+Cumuline 是一个插件库：其它插件可以将其声明为依赖并调用 `CumulineApi`，同时保留自己的许可证；对 Cumuline 本身的修改必须继续以 LGPL-3.0 发布。Cumuline 以独立插件 jar 的形式分发，因此 LGPL-3.0 第 4 条要求的「使用库的作品」与「可替换的库」条件，只需替换该 jar 即可满足——请勿将 Cumuline shade 进其它插件。
+
+打包进来的上游代码各自保留原有许可证：Cloudburst Protocol 与 Cloudburst NBT 为 Apache-2.0，Cloudburst Math 与 bedrock-protocol-mappings 为 MIT，这些组件仍按其各自许可证授权。Floodgate 是外部运行时依赖（MIT），Cumuline 不分发其代码。
