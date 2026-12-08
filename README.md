@@ -139,4 +139,8 @@ The command has the `cumuline.test` permission and defaults to operators. Java p
 
 ## License and upstream dependencies
 
-Cumuline is distributed under the license in `LICENSE`. Cloudburst Protocol is an Apache-2.0 licensed upstream project and is used as an internal packet model and serializer. Floodgate remains an external runtime dependency.
+Cumuline is licensed under the [GNU Lesser General Public License v3.0](https://www.gnu.org/licenses/lgpl-3.0.html) (LGPL-3.0). The complete license text is in [`LICENSE`](LICENSE).
+
+Cumuline is a plugin library. Other plugins may declare it as a dependency and call `CumulineApi` under any license of their own; modifications to Cumuline itself must stay under LGPL-3.0. Because Cumuline is shipped as a separate plugin jar, the "work that uses the library" and "replaceable library" requirements of LGPL-3.0 section 4 are satisfied by simply replacing the jar — do not shade Cumuline into another plugin.
+
+Bundled upstream code keeps its own license: Cloudburst Protocol and Cloudburst NBT are Apache-2.0, Cloudburst Math and bedrock-protocol-mappings are MIT. Those components remain under their respective licenses. Floodgate is an external runtime dependency (MIT) and is not redistributed by Cumuline.
