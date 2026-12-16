@@ -122,6 +122,11 @@ tasks.register('testPluginJar', Jar) {
 tasks.named('shadowJar') {
     archiveClassifier = 'all'
     mergeServiceFiles()
+    // Merge bundled dependency licenses with Cumuline's own LGPL-3.0 license.
+    transform(com.github.jengelman.gradle.plugins.shadow.transformers.MergeLicenseResourceTransformer) {
+        artifactLicense.set(layout.projectDirectory.file('LICENSE'))
+        artifactLicenseSpdxId.set('LGPL-3.0-only')
+    }
 
     dependencies {
         exclude(dependency('io.netty:.*'))
